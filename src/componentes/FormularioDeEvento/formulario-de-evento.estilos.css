@@ -1,0 +1,18 @@
+.form-evento
+{
+  display:flex;
+  max-width: 24rem;
+  flex-direction: column;
+  background-color: #212121;
+  border-radius: 16px;
+  padding: 2rem 1.75rem;
+  align-self: center;
+  color: #FFFFFF;
+  font-family: "Work Sans", sans-serif;
+  gap:2rem;
+}
+
+.acoes
+{
+  text-align: center;
+}

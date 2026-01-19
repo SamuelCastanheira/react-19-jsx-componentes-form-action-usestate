@@ -2,44 +2,76 @@ import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
+import {FormularioDeEvento} from './componentes/FormularioDeEvento'
+import {Tema} from './componentes/Tema'
+import { Banner } from './componentes/Banner'
+import { CardEvento } from './componentes/CardEvento'
 
-//No react componentes sao FUNÇÕES
-
-function FormularioDeEvento() {
-  return(
-    <form className="form-evento">
-      <h2>Preencha para criar um evento:</h2>
-      <fieldset>
-        <label htmlfor="nome">Qual o nome do evento?</label>
-        <input type='text' id="nome" value="Summer dev hits"/>
-        <label htmlfor="data">Data do evento</label>
-        <input type='text' id="data" value="XX/XX/XX" />
-        <label htmlfor="dropDown">Tema do evento</label>
-        <select id="dropDown">
-          <option>FRONT-END</option>
-          <option>BACK-END</option>
-          <option>DEVOPS</option>
-          <option>INTELIGÊNCIA ARTIFICIAL</option>
-          <option>CLOUD</option>
-        </select>
-      </fieldset>
-       <input type="submit" value="Criar Evento"/>
-    </form>
-  )
-}
 
 
 function App() {
 
+  const temas = 
+  [
+  {
+    id: 1,
+    nome:'front-end'
+  },
+
+  {
+    id: 2,
+    nome:'back-end'
+  },
+
+  {
+    id: 3,
+    nome:'devops'
+  },
+
+  {
+    id: 4,
+    nome:'inteligencia artificial'
+  },
+
+  {
+    id: 5,
+    nome:'data science'
+  },
+
+  {
+    id: 6,
+    nome:'cloud'
+  }]
+
+  const eventos =
+  [
+    {
+      capa: "https://raw.githubusercontent.com/viniciosneves/tecboard-assets/refs/heads/main/imagem_1.png",
+      tema: temas[0],
+      data: new Date(),
+      titulo: "Mulheres no Front",
+      descricao: "Valorizando e impulsionando a participação feminina no desenvolvimento front-end."
+    }
+  ]
+
   return (
     <main>
-      <header>
+      <header className='logo'>
         <img src="logo.png" alt="logo" />
       </header>
-      <section>
-        <img src="/banner.png" alt="banner" />
-      </section>
+     <Banner/>
       <FormularioDeEvento/>
+      <section className="frame">
+        {temas.map(function(tema)
+        {
+          return(
+            <section key={tema.id}>
+              <Tema tema={tema}/>
+              <CardEvento evento={eventos[0]}/>
+            </section>
+          )
+        })}
+      </section>
     </main>
   )
 }

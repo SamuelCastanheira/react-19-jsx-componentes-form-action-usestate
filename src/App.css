@@ -22,76 +22,13 @@ main
 {
   display: flex;
   flex-direction: column;
+  gap: 4rem;
 }
 
-section
+
+
+.frame
 {
-  display: flex;
-  justify-content: center;
-  background: linear-gradient(180deg, #17E4B9 0%, #091D24 100%);
+  margin: 0 3.75rem;
 }
 
-section img
-{
-  max-width: 90%;
-}
-
-.form-evento
-{
-  display:flex;
-  max-width: 24rem;
-  flex-direction: column;
-  background-color: #212121;
-  border-radius: 16px;
-  padding: 2rem 1.75rem;
-  margin: 4rem 0rem 0rem 0rem;
-  align-self: center;
-  color: #FFFFFF;
-  font-family: "Work Sans", sans-serif;
-  gap:2rem;
-}
-
-.form-evento h2
-{
-  padding: 0;
-  margin: 0;
-  font-size: 1.25rem;
-}
-
-.form-evento fieldset
-{
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  border: none;
-}
-
-
-.form-evento fieldset label
-{
-  font-size: 1rem;
-}
-
-.form-evento fieldset input, select
-{
-  background: transparent;
-  border-radius: 8px;
-  border: 1px solid #4A4949;
-  padding: 0.5rem 1rem;
-  color: #4A4949;
-}
-
-
-.form-evento input[type="submit"]
-{
-  background-color: #17D9B1;
-  color: #212121;
-  border-radius: 8px;
-  border-color: transparent;
-  padding: 0.5rem 1rem;
-  max-width: 8rem;
-  align-self: center;
-  font-family: "Inter", sans-serif;
-  font-weight: 600;
-  font-size: 16px;
-}
