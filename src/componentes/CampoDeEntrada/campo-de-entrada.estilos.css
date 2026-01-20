@@ -4,10 +4,10 @@
   border-radius: 8px;
   border: 1px solid #4A4949;
   padding: 0.5rem 1rem;
-  color: #4A4949;
+  color: #FFFFFF;
 }
 
-.campo_entrada[type="submit"]
+.campo_entrada[tuype="submit"]
 {
   background-color: #17D9B1;
   color: #212121;
@@ -19,4 +19,9 @@
   font-family: "Inter", sans-serif;
   font-weight: 600;
   font-size: 16px;
+}
+
+.campo_entrada::placeholder, .campo_entrada::data
+{
+  color: #4A4949;
 }

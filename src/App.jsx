@@ -43,16 +43,24 @@ function App() {
     nome:'cloud'
   }]
 
-  const eventos =
-  [
-    {
-      capa: "https://raw.githubusercontent.com/viniciosneves/tecboard-assets/refs/heads/main/imagem_1.png",
-      tema: temas[0],
-      data: new Date(),
-      titulo: "Mulheres no Front",
-      descricao: "Valorizando e impulsionando a participação feminina no desenvolvimento front-end."
-    }
-  ]
+  const [eventos, setEventos] = useState(
+       [
+        {
+          capa: "https://raw.githubusercontent.com/viniciosneves/tecboard-assets/refs/heads/main/imagem_1.png",
+          tema: temas[0],
+          data: new Date(),
+          titulo: "Mulheres no Front",
+          descricao: "Valorizando e impulsionando a participação feminina no desenvolvimento front-end."
+        }
+      ]
+    )
+
+  function adicionarEvento(evento)
+  {
+    //eventos.push(evento)
+    //console.log(eventos)
+    setEventos([...eventos, evento]);
+  }
 
   return (
     <main>
@@ -60,14 +68,20 @@ function App() {
         <img src="logo.png" alt="logo" />
       </header>
      <Banner/>
-      <FormularioDeEvento temas={temas}/>
+      <FormularioDeEvento temas={temas} aoSubmeter={adicionarEvento}/>
       <section className="frame">
         {temas.map(function(tema)
         {
           return(
             <section key={tema.id}>
               <Tema tema={tema}/>
-              <CardEvento evento={eventos[0]}/>
+              {eventos.map(function(evento, index)
+              {
+                if (tema.id == evento.tema.id)
+                return (
+                  <CardEvento evento={evento} key={index}/>
+                )
+              })}
             </section>
           )
         })}

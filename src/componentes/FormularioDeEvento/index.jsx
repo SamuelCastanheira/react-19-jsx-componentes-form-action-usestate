@@ -6,24 +6,24 @@ import {Botao} from '../Botao'
 import {ListaSuspensa} from '../ListaSuspensa'
 import './formulario-de-evento.estilos.css'
 
-export function FormularioDeEvento({temas}) {
+export function FormularioDeEvento({temas,aoSubmeter}) {
   
   function aoFormSubmetido(formData)
   {
     const evento =
     {
-      capa: formData.get('capa'), 
+      capa: formData.get('capaEvento'), 
 
       tema: temas.find(function(item)
       {
-        return item.id == formData.get('tema')
+        return item.id == formData.get('temaEvento')
       }),
 
-      titulo: formData.get('name'),
+      titulo: formData.get('nameEvento'),
 
-      data: new Date(formData.get('data'))
+      data: new Date(formData.get('dataEvento'))
     }
-    console.log(evento)
+    aoSubmeter(evento)
   }
   
   return (
@@ -36,22 +36,22 @@ export function FormularioDeEvento({temas}) {
       <div className='campos'>
       <CampoDeFormulario>
         <Etiqueta htmlfor="nome">Qual o nome do evento?</Etiqueta>
-        <CampoDeEntrada type='text' id="nome" name="name" placeholder="Summer dev hits" />
+        <CampoDeEntrada type='text' id="nomeEvento" name="nameEvento" placeholder="Summer dev hits" />
       </CampoDeFormulario>
 
       <CampoDeFormulario>
         <Etiqueta htmlfor="capa">Qual endereço da imagem da capa?</Etiqueta>
-        <CampoDeEntrada type='text' id="capa" name="capa" placeholder="https://..." />
+        <CampoDeEntrada type='text' id="capaEvento" name="capaEvento" placeholder="https://..." />
       </CampoDeFormulario>
 
       <CampoDeFormulario>
         <Etiqueta htmlfor="data">Data do evento</Etiqueta>
-        <CampoDeEntrada type='date' id="data" name="data" placeholder="XX/XX/XX" />
+        <CampoDeEntrada type='date' id="dataEvento" name="dataEvento" placeholder="XX/XX/XX" />
       </CampoDeFormulario>
 
       <CampoDeFormulario>
-        <Etiqueta htmlfor="dropDown">Tema do evento</Etiqueta>
-        <ListaSuspensa id="tema" name="tema" itens={temas}/>
+        <Etiqueta htmlfor="temaEvento">Tema do evento</Etiqueta>
+        <ListaSuspensa id="temaEvento" name="temaEvento" itens={temas}/>
         </CampoDeFormulario>
       </div>
 
