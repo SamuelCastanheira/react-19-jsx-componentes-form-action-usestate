@@ -11,6 +11,11 @@
     margin: 0;
     
 }
+.card p,
+.card h4
+{
+    margin:0;
+}
 
 .card-conteudo
 {
@@ -33,22 +38,18 @@
     padding: 0.5rem 0.5rem;
     font-family: "Orbitron", sans-serif;
     max-width: 5.87rem;
-    margin: 0;
- 
 }
 
 .card-conteudo p
 {
     font-family: "Work Sans", sans-serif;
     color: #FFFFFF;
-    margin: 0;
 }
 
 .descricao
 {
 
     font-size: 1rem;
-    margin: 0;
 }
 
 
@@ -59,5 +60,4 @@
     font-family: "Orbitron", sans-serif;
     font-weight: 700;
     line-height: 125%;
-    margin: 0;
 }

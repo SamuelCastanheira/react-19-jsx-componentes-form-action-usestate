@@ -5,4 +5,10 @@
   border: 1px solid #4A4949;
   padding: 0.5rem 1rem;
   color: #4A4949;
+  text-transform: uppercase;
+}
+
+.listaSuspensa option
+{
+  text-transform: uppercase;
 }

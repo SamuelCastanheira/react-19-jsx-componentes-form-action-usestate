@@ -1,14 +1,18 @@
 import './lista-suspensa.estilos.css'
 
-export function ListaSuspensa(props)
+export function ListaSuspensa({itens, ...rest})
 {
     return (
-        <select id="dropDown" className='listaSuspensa'>
-            <option>FRONT-END</option>
-            <option>BACK-END</option>
-            <option>DEVOPS</option>
-            <option>INTELIGÊNCIA ARTIFICIAL</option>
-            <option>CLOUD</option>
+        <select {...rest} className='listaSuspensa' defaultValue="">
+            <option value="" disabled>Selecione uma opção</option>
+            {itens.map(
+                function (item) {
+                    return (
+                        <option key={item.id} value={item.id}>
+                            {item.nome}
+                        </option>
+                    )}
+            )}
         </select>
     )
 }

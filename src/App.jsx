@@ -60,7 +60,7 @@ function App() {
         <img src="logo.png" alt="logo" />
       </header>
      <Banner/>
-      <FormularioDeEvento/>
+      <FormularioDeEvento temas={temas}/>
       <section className="frame">
         {temas.map(function(tema)
         {
